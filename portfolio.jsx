@@ -152,6 +152,22 @@ function Header() {
 
 function Hero() {
   const reduceMotion = useReducedMotion();
+  const [photoUrl, setPhotoUrl] = useState('/profile.png');
+
+  useEffect(() => {
+    fetch('/pic')
+      .then((response) => response.ok ? response.text() : '')
+      .then((url) => {
+        const fallbackUrl = url.trim();
+        if (/^https?:\/\//.test(fallbackUrl)) {
+          setPhotoUrl((currentUrl) => currentUrl === '/170286.png' ? currentUrl : fallbackUrl);
+          const photo = document.querySelector('.hero-photo');
+          if (photo) photo.dataset.fallbackUrl = fallbackUrl;
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <section className="hero" id="home">
       <div className="hero-glow hero-glow--one" />
@@ -183,9 +199,18 @@ function Hero() {
           >
             <img
               className="hero-photo"
-              src="https://imagepaste.org/v/ra5z9mkg.png"
+              src={photoUrl}
               alt="Giridhar K.R."
               fetchPriority="high"
+              onError={(event) => {
+                const image = event.currentTarget;
+                const fallbackUrl = image.dataset.fallbackUrl;
+                if (fallbackUrl && image.src !== fallbackUrl) {
+                  image.src = fallbackUrl;
+                } else {
+                  image.hidden = true;
+                }
+              }}
             />
           </motion.div>
           <motion.div
