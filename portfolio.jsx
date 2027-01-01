@@ -173,18 +173,20 @@ function Hero() {
           initial={reduceMotion ? false : { opacity: 0, scale: 0.88, x: 24 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: reduceMotion ? 0 : 1.1, delay: 0.25, ease: easing }}
-          aria-label="GK monogram artwork"
-          role="img"
         >
           <div className="hero-art-orbit hero-art-orbit--outer" />
           <div className="hero-art-orbit hero-art-orbit--inner" />
           <motion.div
-            className="hero-monogram"
+            className="hero-photo-frame"
             animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <span>GK</span>
-            <i>BUILDING WHAT&apos;S NEXT</i>
+            <img
+              className="hero-photo"
+              src="https://imagepaste.org/v/ra5z9mkg.png"
+              alt="Giridhar K.R."
+              fetchPriority="high"
+            />
           </motion.div>
           <motion.div
             className="hero-stamp"
