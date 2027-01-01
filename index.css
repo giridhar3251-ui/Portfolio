@@ -125,7 +125,7 @@ button { color: inherit; }
 .hero-art-orbit { position: absolute; border: 1px solid rgba(226, 221, 224, .13); border-radius: 50%; }
 .hero-art-orbit--outer { inset: 4%; border-style: dashed; animation: orbit 55s linear infinite; }
 .hero-art-orbit--inner { inset: 17%; border-color: rgba(229, 39, 70, .27); box-shadow: 0 0 90px rgba(158, 12, 39, .11), inset 0 0 90px rgba(158, 12, 39, .08); }
-.hero-photo-frame { position: relative; width: 58%; height: 58%; overflow: hidden; border: 1px solid rgba(255, 255, 255, .18); background: #10090b; box-shadow: 0 35px 100px rgba(0, 0, 0, .38); }
+.hero-photo-frame { position: relative; width: 58%; aspect-ratio: 1; height: auto; overflow: hidden; border: 1px solid rgba(255, 255, 255, .18); border-radius: 50%; background: #10090b; box-shadow: 0 35px 100px rgba(0, 0, 0, .38); }
 .hero-photo-frame::before, .hero-photo-frame::after { position: absolute; z-index: 1; width: 17px; height: 17px; content: ''; border-color: var(--red-light); border-style: solid; pointer-events: none; }
 .hero-photo-frame::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
 .hero-photo-frame::after { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
